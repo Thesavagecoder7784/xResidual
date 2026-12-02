@@ -1,10 +1,14 @@
 # xResidual — Pre-Registration of 2026 World Cup Market Predictions
 
-**Locked:** 2026-06-08, before a ball is kicked (kickoff Jun 11).
+**Locked:** 2026-06-10, at tag `prereg-2026-06-10` (commit `5c70746`, 01:57 EDT), before a ball is kicked (kickoff Jun 11). First committed 2026-06-09.
 **Graded:** 2026-07-19, after the final, in public, every line, hits and misses both.
-**Lock mechanism:** this file is fixed at commit tag `prereg-v1`. It is never rewritten.
+**Lock mechanism:** this file is fixed at commit tag `prereg-2026-06-10`. Its predictions and methods are never rewritten.
 Any forced change goes in `PREREGISTRATION-ADDENDUM.md` (see Deviations). The commit
 timestamp is the proof the calls came before the outcomes.
+**Label corrected 2026-12-02:** the lock date and tag name originally read `2026-06-08` and
+`prereg-v1`, which matched neither the commit history nor the repository's only tag. Nothing else
+changed: `git diff prereg-2026-06-10 -- PREREGISTRATION.md` shows only these labels. See the
+2026-12-02 entry in `PREREGISTRATION-ADDENDUM.md`.
 
 ---
 
@@ -217,7 +221,7 @@ without claiming a graded hit.
 
 If reality forces a change (a venue API breaks, capture fails, a match is abandoned), I log
 it in `PREREGISTRATION-ADDENDUM.md` with the date and reason, and grade the original rule as
-INCONCLUSIVE where it can't be met. **This file is never edited after the `prereg-v1` tag.**
+INCONCLUSIVE where it can't be met. **This file is never edited after the `prereg-2026-06-10` tag.**
 
 Every line gets a public hit / miss / inconclusive with the number on 2026-07-19. The
 misses are the point.
