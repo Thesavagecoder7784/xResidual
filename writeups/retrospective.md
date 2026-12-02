@@ -155,7 +155,7 @@ Every check I had run asked whether my numbers were consistent with each other. 
 input was right. The cluster bootstrap made a biased number look more certain, not less.
 
 What survives is the part that did not need to know who moved first. When a goal lands, the price moves
-a median **12.0 cents**, comfortably more than the spread a follower would pay. But **at the instant of the
+by more than the spread a follower would pay. But **at the instant of the
 goal both books empty** — spreads blow out, best-price depth falls to about half a percent of normal at
 its low point, and they refill in 3–4 seconds. Gate the ledger on what is actually resting and **the
 median match yields no harvestable goal at all.** Harvestable goals exist (~9% goal-weighted across the

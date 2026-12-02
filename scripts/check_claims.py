@@ -168,8 +168,8 @@ def canonical() -> list[dict]:
              value=f"{loop['overround_kalshi_pct_median']:.1f},{loop['overround_poly_pct_median']:.1f}",
              patterns=[r"(\d\.\d)%\s*(?:on Kalshi\s*)?(?:against|vs\.?)\s*(?:Polymarket'?s?\s*)?(\d\.\d)%"],
              must=r"overround"),
-        dict(name="harvest: the goal-sized move", value=f"{harv['gross_med_c']:.1f}",
-             patterns=[r"median\s*(?:gross\s*)?\**(\d{2}\.\d)\**\s*(?:-?\s*cents?|¢|c\b)"]),
+        # The 12.0c gross goal move was retired from public surfaces on 2026-12-02 (FINDINGS #40);
+        # it is guarded under BANNED below instead.
         dict(name="goal-weighted harvestable", value=str(round(unit["pct_harvestable_goal_weighted"])),
              patterns=[r"~?(\d{1,2})(?:\.\d)?%\s*goal-weighted",
                        r"goal-weighted[^.]{0,40}?(?:is|:)\s*~?(\d{1,2})(?:\.\d)?%",
@@ -209,6 +209,9 @@ BANNED = [
      "'0% of goals' -- the estimator is a median ACROSS MATCHES. Say 'the median match yields no "
      "harvestable goal'.", re.compile(r"not \"|never as", re.I)),
     (r"5\s*(?:to|-|–)\s*8\s*cent", "the uncited '5 to 8 cent' press figure", None),
+    (r"\b12\.0\s*(?:¢|c\b|-?\s*cents?)",
+     "the 12.0c median goal move -- unverified at full resolution, retired 2026-12-02 (FINDINGS #40)",
+     re.compile(r"unverified|no longer quoted", re.I)),
     (r"highest scoring rate of the modern era",
      "unqualified scoring superlative -- scope it to the 33-game window it was measured on",
      re.compile(r"33 group games", re.I)),

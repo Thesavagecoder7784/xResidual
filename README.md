@@ -11,7 +11,7 @@ falsifiable predictions committed to a tagged commit before kickoff and graded i
 | **What the cross-venue gap is worth** — both books walked level by level, net of fees | ~$4,855 of capacity for ~$38 of locked profit. The deepest book nets $0 ([note](writeups/cross-venue-efficiency.md)) |
 | **The cost of crossing** — 20 days on which both books normalized | a median de-vigged gap of 0.17 points, against an overround of 5.6% on Kalshi and 2.1% on Polymarket |
 | **In-play reaction** — 8 matches whose goal timeline reconciles to the final score | the quote books about a third of an independent model's fair log-odds move, undershooting on all 22 goals where it moved |
-| **Is the dislocation tradeable?** | a median 12.0¢ move, but the book empties: about 9% of goals were harvestable, and which matches those would be could not be called in advance. Both pre-registered tradability tests came back null |
+| **Is the dislocation tradeable?** | mostly not: the book empties at a goal on both venues, and about 9% of goals were harvestable, and which matches those would be could not be called in advance. Both pre-registered tradability tests came back null |
 | **Paper book** — 46 positions, all closed | +$148 on $1,452. The favourite–longshot lane on advance markets made +$181 and is where closing-line value also backs the model; the two lanes flagged edgeless in advance lost $117 ([book](paper/book.md)) |
 | **The headline I withdrew** | a synthetic Kalshi with a lead of exactly zero reports Polymarket first in 26 of 29 windows — the published result ([CORRECTION.md](CORRECTION.md)) |
 | **Pre-registration** | graded in public on 19 July, with one grade later revised toward caution: **5 pass, 2 fail, 4 inconclusive** |
@@ -72,8 +72,8 @@ seconds after each goal. A broader read of about 3 points across 54 matches poin
 17 of those matches have a reconstructed goal sequence that doesn't match the final score, so it is
 indicative only. This is a lead, not a settled result.
 
-**A visible dislocation is mostly not a tradeable one.** When a goal lands, the price moves a median
-12.0¢, comfortably more than the spread a follower would pay. But both venues' order books empty at the
+**A visible dislocation is mostly not a tradeable one.** When a goal lands, the price jumps by more
+than the spread a follower would pay. But both venues' order books empty at the
 goal and refill in 3–4 seconds, so once you gate on what is resting there, the median match offers
 nothing to take. About 9% of goals were harvestable, clustered in a minority of matches that could not
 be picked out in advance. That zero uses the harshest depth measure (the low point across the goal);
@@ -182,7 +182,7 @@ script that produces it.
 - `viz/` — the cards, and the per-match aggregates behind them.
 - `writeups/` — the [desk memo](writeups/desk-memo.md), the [retrospective](writeups/retrospective.md), the [audit behind the correction](writeups/recovery-audit.md), the [cross-venue efficiency note](writeups/cross-venue-efficiency.md) and the [paper book's group-stage retrospective](writeups/paper_groupstage_retro.md).
 - `archive/` — superseded material kept for the record, including the withdrawn cross-venue work.
-- `tests/` — the test suite.
+- `tests/` — the test suite: 174 tests (`python -m pytest tests/`).
 
 ## A note on honesty
 
