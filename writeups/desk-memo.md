@@ -28,7 +28,7 @@ both books normalized, while overround ran 5.6% on Kalshi against 2.1% on Polyma
 partly overlap: the international Polymarket book captured here is close-only for US users, who trade a
 separate CFTC-regulated exchange, and Kalshi restricts several dozen jurisdictions.
 
-**In-play.** A goal moves the price a median 12.0¢, comfortably more than a follower pays in spread,
+**In-play.** A goal moves the price by more than a follower pays in spread,
 but the quote books only about a third of an independent model's fair move in log-odds and undershoots
 on all 22 goals where it moved. The dislocation is still mostly not tradeable: both books empty at the
 goal and refill in three to four seconds, leaving about 9% of goals harvestable and clustered in

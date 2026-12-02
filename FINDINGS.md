@@ -508,7 +508,7 @@ A first pass at a harvestability ledger said a reactor could net **+10.2c on 100
 too-good-to-be-true result that was a *bug*: it credited the full goal move while ignoring that the quote
 you'd lift had withdrawn. Gating on available depth gives the real answer: across **405 goal-shock
 observations in 66 ledger matches** (one row per contract, ~2 per goal) the median gross move a follower
-would chase is **12.0c**, net-positive on paper after the spread — but the book behind it has emptied
+would chase is **12.0c** (unverified; see the 2026-12-02 revision below), net-positive on paper after the spread — but the book behind it has emptied
 (#38), so once gated on depth **the median match yields no harvestable goal at all**. About **9% of goals
 are harvestable goal-weighted**, clustered in 21 of the 66 matches, and they cannot be picked out in
 advance from pre-match information (a permutation test on that prediction finds nothing). (`edge_mirage`.)
@@ -519,6 +519,12 @@ depth collapsing on both venues. And the zero uses the harshest depth measure, t
 goal: where the raw book survives (21 events, 2 matches), reading depth at the moment a follower could
 act leaves 11–33% of those events harvestable. The honest claim is that the dislocation is *mostly* not
 harvestable, not that none of it is.
+
+*Revised 2026-12-02.* The 12.0c median gross move is no longer quoted on the public surfaces. Its
+consensus mid includes Kalshi's mid built from the once-a-second `ticker` channel (see
+[CORRECTION.md](CORRECTION.md)), and it has not been recomputed from the full-resolution
+`orderbook_delta` capture. It stays here, unedited, as the figure the ledger produced; treat it as
+unverified until that re-run.
 
 **The trader's read.** A dislocation you can see is not an opportunity you can take. What kills it isn't
 the spread; it's the liquidity withdrawal — by the time the move is observable, the resting size that

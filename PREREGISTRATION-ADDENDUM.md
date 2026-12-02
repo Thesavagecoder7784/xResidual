@@ -201,3 +201,37 @@ closing prices and outcomes and never touched the tape. The grader applies this 
 artifact rather than a hard-coded verdict, so the grade will follow the evidence if it is ever re-run.
 The full account, including what else the finding does and does not affect, is in
 [CORRECTION.md](CORRECTION.md).
+
+---
+
+## 2026-12-02 — P1 graded on the 72 group games, not the stated universe (deviation logged late)
+
+**This should have been logged at grading time and was not.** The binding methods set the match-claim
+universe as "all completed matches", and P1's text sizes the test at "~104 matches". P1 was graded on
+the **72 group-stage games** only (`writeups/_calibration_results.json`, `n_played` = 72).
+
+**Why.** P1's clause (c) compares the market's Brier score with the raw model's "on the same matches".
+The pre-committed model ledger, `paper/match_forecasts.jsonl`, was committed on 2026-06-11, before
+kickoff, and holds the 72 group fixtures, the only ones known at the time; knockout pairings did not exist
+yet, and no knockout forecasts were added to that ledger afterwards. Clause (c) can only be scored on
+those 72, and clauses (a) and (b) were computed on the same set, so all three use one sample.
+
+**Effect on the grade.** P1 stays **PASS**, but its scope is the group stage: market Brier 0.487 against
+the model's 0.503, slope 1.07, on 72 matches. It says nothing about knockout-stage calibration, which was
+not tested under P1. The sample is about 30% smaller than the pre-registration planned for, which is one
+reason the Brier gap is not significant (paired p = 0.25). This entry changes no number; it records a
+scope change that the public record already showed (every P1 figure is quoted on 72 group games) but
+that this file did not.
+
+---
+
+## 2026-12-02 — Lock label in PREREGISTRATION.md corrected (no change to any prediction)
+
+**What changed.** The header of `PREREGISTRATION.md` said the file was locked on **2026-06-08** at tag
+**`prereg-v1`**. Neither is right. The file was first committed on 2026-06-09 (`8afe7808`), last changed
+at commit `5c70746` (2026-06-10 01:57 EDT), and that commit carries the repository's only tag,
+**`prereg-2026-06-10`**. Kickoff was 2026-06-11. The header and the Deviations clause now give the real
+date and tag, with a dated note.
+
+**What did not change.** Every prediction, metric, threshold and method is byte-identical to the tag.
+`git diff prereg-2026-06-10 -- PREREGISTRATION.md` shows only the corrected labels and the note.
